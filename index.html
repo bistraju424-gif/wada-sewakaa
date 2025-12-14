@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<title>वडा सचिव सूचना</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Mangal, Arial, sans-serif;
+    background: linear-gradient(to right, #141e30, #243b55);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    padding: 20px;
+}
+
+.headline {
+    font-size: 34px;
+    font-weight: bold;
+    color: #ffd700;
+    margin-bottom: 15px;
+    min-height: 45px;
+}
+
+/* PHOTO STYLE */
+.photo img {
+    width: 260px;
+    height: auto;        
+    max-height: 320px;
+    border-radius: 12px;
+    border: 4px solid white;
+    background: white;
+}
+
+.name {
+    font-size: 42px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.post {
+    font-size: 24px;
+    margin-top: 6px;
+}
+
+.phone {
+    font-size: 22px;
+    margin-top: 6px;
+    color: #00ffcc;
+}
+
+.service {
+    font-size: 30px;
+    margin-top: 25px;
+    font-weight: bold;
+    color: #ffeb3b;
+    min-height: 40px;
+}
+
+.documents {
+    font-size: 20px;
+    margin-top: 10px;
+    min-height: 140px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="headline" id="headline"></div>
+
+    <div class="photo">
+        <img src="https://deeplor.s3.us-west-2.amazonaws.com/upload/2025/12/14/5a70b84be8844d03b31cb50c9226d3ec.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20251214T080113Z&X-Amz-SignedHeaders=host&X-Amz-Expires=10800&X-Amz-Credential=AKIAROYXHKZUSZONTWIG%2F20251214%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Signature=0083f096b45dc377ae43d44c15aff9aba95572c26f27d236e996fd1893f192e2" alt="राजेन्द्र सिंह विष्ट">
+    </div>
+
+    <div class="name">राजेन्द्र सिंह विष्ट</div>
+
+    <div class="post">
+        वडा सचिव <br>
+        राक्सिराङ्ग गाउँपालिका <br>
+        वडा नं. ४
+    </div>
+
+    <div class="phone">📞 ९८४०२३४१८८</div>
+
+    <div class="service" id="service"></div>
+    <div class="documents" id="docs"></div>
+
+</div>
+
+<script>
+/* HEADLINE ROTATION */
+const headlines = [
+    "राक्सिराङ्ग गाउँपालिका वडा नं. ४",
+    "वडा कार्यालयबाट प्रदान गरिने सेवाहरू",
+    "आवश्यक कागजात मिलाएर सेवा लिनुहोस्"
+];
+
+let h = 0;
+const headline = document.getElementById("headline");
+
+function rotateHeadline() {
+    headline.textContent = headlines[h];
+    h = (h + 1) % headlines.length;
+}
+
+rotateHeadline();
+setInterval(rotateHeadline, 3000);
+
+/* SERVICE + DOCUMENT ROTATION */
+const services = [
+    {
+        title: "📄 जन्म दर्ता",
+        docs: [
+            "• अस्पतालको जन्म प्रमाणपत्र",
+            "• बाबु/आमाको नागरिकता",
+            "• परिवार दर्ता"
+        ]
+    },
+    {
+        title: "⚰️ मृत्यु दर्ता",
+        docs: [
+            "• मृत्यु भएको अस्पतालको कागज",
+            "• मृतकको नागरिकता",
+            "• परिवारको नागरिकता"
+        ]
+    },
+    {
+        title: "🏠 बसाईसराई",
+        docs: [
+            "• पुरानो बसाईसराई प्रमाणपत्र",
+            "• नागरिकता",
+            "• घरधनीको सहमति"
+        ]
+    },
+    {
+        title: "💍 विवाह दर्ता",
+        docs: [
+            "• दुवैको नागरिकता",
+            "• विवाह प्रमाण",
+            "• फोटो २ प्रति"
+        ]
+    }
+];
+
+let s = 0;
+const service = document.getElementById("service");
+const docs = document.getElementById("docs");
+
+function showService() {
+    service.textContent = services[s].title;
+    docs.innerHTML = "";
+
+    services[s].docs.forEach((d, i) => {
+        setTimeout(() => {
+            docs.innerHTML += d + "<br>";
+        }, i * 700);
+    });
+
+    s = (s + 1) % services.length;
+}
+
+showService();
+setInterval(showService, 9000);
+</script>
+
+</body>
+</html>
